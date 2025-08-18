@@ -7,6 +7,7 @@ import prog3.prog3.model.Jugador;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface JugadorRepository extends ReactiveNeo4jRepository<Jugador, String> {
@@ -17,4 +18,5 @@ public interface JugadorRepository extends ReactiveNeo4jRepository<Jugador, Stri
             "RETURN jugador")
     Mono<Jugador> contratarJugador(@Param("nombreJugador") String nombreJugador, @Param("nombreEquipo") String nombreEquipo);
 
+    List<Jugador> findByValorMercadoLessThanEqual(Double presupuesto);
 }
